@@ -12,6 +12,12 @@ def check_result(marks):
             return "Fail"
     return "Pass"
 
+def check_eligibility(percentage):
+    if percentage > 60:
+        return "Eligible"
+    else:
+        return "Ineligible"
+
 if __name__ == "__main__":
     name = sys.argv[1]
     marks = list(map(int, sys.argv[2:7]))
@@ -19,8 +25,10 @@ if __name__ == "__main__":
     total = calculate_total(marks)
     percentage = calculate_percentage(marks)
     result = check_result(marks)
+    eligibility = check_eligibility(percentage)
 
     print("Student Name:", name)
     print("Total Marks:", total)
     print("Percentage:", percentage)
     print("Result:", result)
+    print("Eligibility:", eligibility)
